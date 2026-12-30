@@ -43,11 +43,13 @@ This is the the file you are reading right now! It is a Markdown file and used t
 ### How to run the bot yourself
 - [Create your discord bot](https://docs.discord.com/developers/quick-start/getting-started#step-1-creating-an-app) and get the token.
 <br>
-- Rename `.env_example` to `.env` and put the token in `.env` where it says \<your-bot-token>
+- Rename `.env_example` to `.env` and put the token in `.env` where it says `<your-bot-token>`
   - should look like `token=DJq8hdHo;D5...`
 <br>
 - Add your discord bot to your discord server(s)
 <br>
 - Make sure you have [NodeJS](https://nodejs.org/en/download) installed (or an alternative JavaScript runtime environment)
 <br>
-- Run the code using `npm run start` (command may differ if you're using an alternate JavaScript runtime environment)
+- Install the libraries and dependancies using `npm install` (or the equivalent alternative in your JavaScript runtime environment)
+<br>
+- Run the code using `npm run start` (or the equivalent alternative in your JavaScript runtime environment)
