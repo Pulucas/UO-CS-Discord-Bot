@@ -10,7 +10,7 @@ const token = process.env.token
   and it helps show the idea that putting functions into their own files make the main file go
   from hundreds of lines of code, to a few lines.
 */
-import { ping } from "./commands/ping"
+import { ping } from "./commands/ping.js"
 
 // All global scope variables are set at the top of the file, after the imports
 const bot_intents = [GatewayIntentBits.Guilds, // Allows you to get a list of guilds and guild channels and guild related events (like Events.GuildMemberAdd) that the bot has access to
@@ -26,9 +26,9 @@ client.once(Events.ClientReady, async () => {
     scopes: [OAuth2Scopes.Bot],
   })
   log("INFO", "Ready!")
-  log("INFO", "Logged in as: " + client.user.username)
-  log("INFO", "Invite: " + invite)
-  log("INFO", "Servers: " + client.guilds.cache.map(server => server.name))
+  log("INFO", "Logged in as:", client.user.username)
+  log("INFO", "Invite:", invite)
+  log("INFO", "Servers:", client.guilds.cache.map(server => server.name))
 })
 
 // This function runs every time someone joins a server (GuildMemeberAdd)
@@ -46,7 +46,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
   try {
     channel.send(`Welcome to the server ${member}! You are the ${memberCount}${memberCountSuffix} person to join the server.`)
   } catch (err) {
-    log("ERROR", "Couldn't send welcome message to welcome channel: " + err)
+    log("ERROR", "Couldn't send welcome message to welcome channel:", err)
   }
 })
 
@@ -70,12 +70,14 @@ function getDate() {
 }
 
 // Custom log function
-function log(type, message) {
+function log(type, ...args) {
   // there will be 2 types: INFO, ERROR
+  const prefix = `${getDate()} [${type}]`
+
   if (type === "INFO")
-    console.log(`${getDate()} [${type}] ${message}`)
+    console.log(prefix, ...args)
   else if (type === "ERROR")
-    console.error(`${getDate()} [${type}] ${message}`)
+    console.error(prefix, ...args)
   else
     console.error(`${getDate()} [ERROR] used log function incorrectly, type "${type} is not "INFO" or "ERROR"`)
 }
