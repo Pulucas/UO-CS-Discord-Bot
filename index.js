@@ -5,7 +5,10 @@ config({quiet: true})
 const token = process.env.token
 
 // All global scope variables are set at the top of the file, after the imports
-const bot_intents = [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers]
+const bot_intents = [GatewayIntentBits.Guilds, // Allows you to get a list of guilds and guild channels and guild related events (like Events.GuildMemberAdd) that the bot has access to
+                     GatewayIntentBits.GuildMembers, // ALlows you to get list of guild members, and get events for GUILD_MEMBER_ADD, GUILD_MEMBER_UPDATE, GUILD_MEMBER_REMOVE, "Server Members Intent" must be enabled in the discord developer portal
+                     GatewayIntentBits.GuildMessages, // Allows you to receive messages from guild channels the bot can see
+                     GatewayIntentBits.MessageContent] // Allows you to read the content of the message that was sent. "Message Content Intent" must be enabled in the discord developer portal
 const client = new Client({ intents: bot_intents })
 
 // This function runs the first time the discord bot says it's 'Ready' (ClientReady), meaning when it's connected to discord's servers
@@ -39,11 +42,24 @@ client.on(Events.GuildMemberAdd, async (member) => {
   }
 })
 
+// This function runs every time someone sends a message in a channel which the bot can see (MessageCreate)
+// Note: "GatewayIntentBits.MessageContent" and "GatewayIntentBits.GuildMessages" must be in the bot_intents variable
+// as well as "Message Content Intent" must be enabled in the discord developer portal to receive messages
+client.on(Events.MessageCreate, (message) => {
+  // Log messages (which helps with debugging)
+  console.log(`${getDate()} ${message.guild.name} | ${message.author.username} | ${message.content}`)
+
+  // if the message says "ping" (case insensitive), then reply with "Pong!"
+  if (message.content.toLowerCase() === "ping") {
+    message.reply("Pong!")
+  }
+})
+
 // This function is used everytime I print to the console
 // It gets the date from your computer and formats it nicely
 function getDate() {
   const date = new Date()
-  return date.toDateString() + " " + date.getHours().toString().padStart(2, 0) + ":" + date.getMinutes().toString().padStart(2, 0)
+  return "[" + date.toDateString() + " " + date.getHours().toString().padStart(2, 0) + ":" + date.getMinutes().toString().padStart(2, 0) + "]"
 }
 
 // It is required to login to the bot, this tells discord which bot you are using
