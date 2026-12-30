@@ -4,6 +4,14 @@ import { config } from "dotenv"
 config({quiet: true})
 const token = process.env.token
 
+// Importing custom functions from `command/`
+/*
+  there are better ways of doing this, but for readability to beginner programmers, this will work fine
+  and it helps show the idea that putting functions into their own files make the main file go
+  from hundreds of lines of code, to a few lines.
+*/
+import { ping } from "./commands/ping"
+
 // All global scope variables are set at the top of the file, after the imports
 const bot_intents = [GatewayIntentBits.Guilds, // Allows you to get a list of guilds and guild channels and guild related events (like Events.GuildMemberAdd) that the bot has access to
                      GatewayIntentBits.GuildMembers, // ALlows you to get list of guild members, and get events for GUILD_MEMBER_ADD, GUILD_MEMBER_UPDATE, GUILD_MEMBER_REMOVE, "Server Members Intent" must be enabled in the discord developer portal
@@ -17,16 +25,16 @@ client.once(Events.ClientReady, async () => {
     permissions: [PermissionFlagsBits.SendMessages],
     scopes: [OAuth2Scopes.Bot],
   })
-  console.log(getDate(), "Ready!")
-  console.log(getDate(), "Logged in as:", client.user.username)
-  console.log(getDate(), "Invite:", invite)
-  console.log(getDate(), "Servers:", client.guilds.cache.map(server => server.name))
+  log("INFO", "Ready!")
+  log("INFO", "Logged in as: " + client.user.username)
+  log("INFO", "Invite: " + invite)
+  log("INFO", "Servers: " + client.guilds.cache.map(server => server.name))
 })
 
 // This function runs every time someone joins a server (GuildMemeberAdd)
 // It sends a message to the channel with the name "welcome", welcoming the user to the server
 client.on(Events.GuildMemberAdd, async (member) => {
-  console.log(`${getDate()} ${member.guild.name} | ${member.user.username} (${member.id}) Joined`)
+  log("INFO", `${member.guild.name} | ${member.user.username} (${member.id}) Joined`)
   const channel = member.guild.channels.cache.find(channel => channel.name.includes("welcome"))
   if (!channel || channel.type != ChannelType.GuildText) return
   const members = (await member.guild.members.fetch()).filter(member => !member.user.bot)
@@ -38,21 +46,20 @@ client.on(Events.GuildMemberAdd, async (member) => {
   try {
     channel.send(`Welcome to the server ${member}! You are the ${memberCount}${memberCountSuffix} person to join the server.`)
   } catch (err) {
-    console.error(getDate(), "[Error] sending welcome message to welcome channel:", err)
+    log("ERROR", "Couldn't send welcome message to welcome channel: " + err)
   }
 })
 
 // This function runs every time someone sends a message in a channel which the bot can see (MessageCreate)
-// Note: "GatewayIntentBits.MessageContent" and "GatewayIntentBits.GuildMessages" must be in the bot_intents variable
-// as well as "Message Content Intent" must be enabled in the discord developer portal to receive messages
+/*
+  Note: "GatewayIntentBits.MessageContent" and "GatewayIntentBits.GuildMessages" must be in the bot_intents variable
+  as well as "Message Content Intent" must be enabled in the discord developer portal to receive messages
+*/
 client.on(Events.MessageCreate, (message) => {
-  // Log messages (which helps with debugging)
-  console.log(`${getDate()} ${message.guild.name} | ${message.author.username} | ${message.content}`)
+  // Log messages (which can help with debugging)
+  log("INFO", `${message.guild.name} | ${message.author.username} | ${message.content}`)
 
-  // if the message says "ping" (case insensitive), then reply with "Pong!"
-  if (message.content.toLowerCase() === "ping") {
-    message.reply("Pong!")
-  }
+  ping(message)
 })
 
 // This function is used everytime I print to the console
@@ -60,6 +67,17 @@ client.on(Events.MessageCreate, (message) => {
 function getDate() {
   const date = new Date()
   return "[" + date.toDateString() + " " + date.getHours().toString().padStart(2, 0) + ":" + date.getMinutes().toString().padStart(2, 0) + "]"
+}
+
+// Custom log function
+function log(type, message) {
+  // there will be 2 types: INFO, ERROR
+  if (type === "INFO")
+    console.log(`${getDate()} [${type}] ${message}`)
+  else if (type === "ERROR")
+    console.error(`${getDate()} [${type}] ${message}`)
+  else
+    console.error(`${getDate()} [ERROR] used log function incorrectly, type "${type} is not "INFO" or "ERROR"`)
 }
 
 // It is required to login to the bot, this tells discord which bot you are using
