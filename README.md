@@ -1,6 +1,13 @@
 # UO CS Discord Bot Source Code
 If you wanted to look at the code that makes the bot function, you've come to the right place!
 
+# Programming your own bot?
+If you're programming your own discord bot, you will need to look up the documentation for the library you will be using, or discord's API if you want to interact with the API directly yourself.
+<br>
+If you want to use the discord.js library to interact with your discord bot, you can use these resources to help you:
+- [discord.js Guide](https://discordjs.guide/)
+- [discord.js Docs](https://discord.js.org/)
+
 ### .env
 Rename `.env_example` to `.env`. This is a common file used to store your environment vairables. These can be accessed anywhere, as they are part of your environment.
 
@@ -14,7 +21,7 @@ For example, I told git to ignore my `.env` file, because that has my discord bo
 This is where all the code for my discord bot goes. For information on what the code is doing, I will be putting comments in this file instead of in the README (instead of what you're reading right now).
 <br>
 
-Sometimes when you have a lot of functions, they get seperated into their own file, to not make the main file bloated. A nice coding tip is to have the main file set up everything, and all the functions of the program are put in seperate files.
+Sometimes when you have a lot of functions, they get seperated into their own file, to not make the main file bloated. A nice coding tip is to have the main file set up everything, and all the functions of the program are put into a seperate file.
 <br>
 
 Why is it called `index.js`? idk, that's just a standard, like how python uses `main.py` as the name of the main file in a project.
@@ -34,9 +41,13 @@ Since i'm using other people's code, like `discord.js`, I need to download their
 This is the the file you are reading right now! It is a Markdown file and used to make quick notes or writeups and even websites. It's nice because it isn't just plaintext, but you also have styling, and you can add links and images. I like to think of Markdown as a simpler form of HTML.
 
 ### How to run the bot yourself
-- [Create your discord bot](https://discord.com/developers/applications/) and get the token.
+- [Create your discord bot](https://docs.discord.com/developers/quick-start/getting-started#step-1-creating-an-app) and get the token.
+<br>
 - Rename `.env_example` to `.env` and put the token in `.env` where it says \<your-bot-token>
-  - (should look like `token=DJq8hdHo;D5...`)
-- Add your discord bot to your discord servers
-- Run the code using `npm run start`
-  - Make sure you have NodeJS installed on your computer
+  - should look like `token=DJq8hdHo;D5...`
+<br>
+- Add your discord bot to your discord server(s)
+<br>
+- Make sure you have [NodeJS](https://nodejs.org/en/download) installed (or an alternative JavaScript runtime environment)
+<br>
+- Run the code using `npm run start` (command may differ if you're using an alternate JavaScript runtime environment)
