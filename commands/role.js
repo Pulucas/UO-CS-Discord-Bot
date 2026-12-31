@@ -11,10 +11,12 @@ const prefix = process.env.prefix
 */
 export async function role(message) {
   // check to make sure arguments were passed, otherwise tell the user how to use the `role` command
-  if (message.content.split(' ').length !== 3 || // role command needs to have 2 arguments
+  const args = message.content.split(' ')
+  args.splice(0, 1)
+  if (args.length !== 2 || // role command needs to have 2 arguments
       message.mentions.roles.size === 0 || // needs to have more than 1 role mentioned
-      (message.content.split(' ')[1] !== "add" &&
-       message.content.split(' ')[1] !== "remove") // action needs to be either "add" or "remove"
+      (args[0] !== "add" &&
+       args[0] !== "remove") // action needs to be either "add" or "remove"
      ) {
     const sentMessage = await message.reply(`Command usage: ${prefix}role <add/remove> <@role>`)
     message.delete() // delete user's message
@@ -51,14 +53,18 @@ export async function role(message) {
   }
 
   // check if the user wanted to add or remove the role
-  const action = message.content.split(' ')[1].toLowerCase()
-  if (action === "add")
+  const action = args[0].toLowerCase()
+  if (action === "add") {
     message.member.roles.add(roleAsked)
-
-  if (action === "remove")
+    log("INFO", `Given role "${roleAsked.name}" (${roleAsked.id}) to ${message.author.username}`)
+  }
+  
+  if (action === "remove") {
     message.member.roles.remove(roleAsked)
+    log("INFO", `Removed role "${roleAsked.name}" (${roleAsked.id}) from ${message.author.username}`)
+  }
 
-  const sentMessage = await message.reply(`Role ${roleAsked} given to ${message.member}`)
+  const sentMessage = await message.reply(`Role ${roleAsked} ${action === "add" ? "given to" : "removed from"} ${message.member}`)
   message.delete()
   await sleep(10000)
   sentMessage.delete()
