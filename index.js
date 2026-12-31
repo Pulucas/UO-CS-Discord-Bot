@@ -1,8 +1,7 @@
 // All downloaded packages are imported at the top of the file
 import { Events, Client, GatewayIntentBits, OAuth2Scopes, PermissionFlagsBits, ChannelType } from "discord.js"
-import { config } from "dotenv"
-config({quiet: true})
 const token = process.env.token
+const prefix = process.env.prefix
 
 // Importing custom functions from `command/`
 /*
@@ -11,6 +10,8 @@ const token = process.env.token
   from hundreds of lines of code, to a few lines.
 */
 import { ping } from "./commands/ping.js"
+import { role } from "./commands/role.js"
+import { prefixCommand } from "./commands/prefixCommand.js"
 
 // All global scope variables are set at the top of the file, after the imports
 const bot_intents = [GatewayIntentBits.Guilds, // Allows you to get a list of guilds and guild channels and guild related events (like Events.GuildMemberAdd) that the bot has access to
@@ -35,9 +36,9 @@ client.once(Events.ClientReady, async () => {
 // It sends a message to the channel with the name "welcome", welcoming the user to the server
 client.on(Events.GuildMemberAdd, async (member) => {
   log("INFO", `${member.guild.name} | ${member.user.username} (${member.id}) Joined`)
-  const channel = member.guild.channels.cache.find(channel => channel.name.includes("welcome"))
-  if (!channel || channel.type != ChannelType.GuildText) return
-  const members = (await member.guild.members.fetch()).filter(member => !member.user.bot)
+  const channel = member.guild.channels.cache.find(channel => channel.name.includes("welcome")) // find the welcome channel
+  if (!channel || channel.type != ChannelType.GuildText) return // ignore if we don't have a channel to send the message in
+  const members = (await member.guild.members.fetch()).filter(member => !member.user.bot) // list of members excluding bots
   const memberCount = members.size
   let memberCountSuffix = "th"
   if (memberCount % 10 === 1 && memberCount !== 11) memberCountSuffix = "st"
@@ -57,9 +58,16 @@ client.on(Events.GuildMemberAdd, async (member) => {
 */
 client.on(Events.MessageCreate, (message) => {
   // Log messages (which can help with debugging)
-  log("INFO", `${message.guild.name} | ${message.author.username} | ${message.content}`)
+  log("USER", `${message.guild.name} | ${message.author.username} | ${message.content}`)
+  const mLow = message.content.toLowerCase()
 
-  ping(message)
+  if (mLow === "ping") ping(message)
+
+  // use of prefix to guarantee the message is meant for the bot
+  // check if the message starts with `prefix + "role"`
+  if (mLow.startsWith(prefix + "role")) role(message)
+
+  if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
 })
 
 // This function is used everytime I print to the console
@@ -71,10 +79,10 @@ function getDate() {
 
 // Custom log function
 function log(type, ...args) {
-  // there will be 2 types: INFO, ERROR
+  // there will be 3 types: INFO, USER, ERROR
   const prefix = `${getDate()} [${type}]`
 
-  if (type === "INFO")
+  if (type === "INFO" || type === "USER")
     console.log(prefix, ...args)
   else if (type === "ERROR")
     console.error(prefix, ...args)
