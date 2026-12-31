@@ -65,9 +65,9 @@ export async function role(message) {
 
 // removes messages so the channel stays clean
 async function removeMessages(message, sentMessage) {
+  log("INFO", "Deleting user's message")
   await message.delete() // delete user's message
-  log("INFO", "Deleted user's message")
   await sleep(10000) // wait 10 seconds before...
+  log("INFO", "Deleting bots's message")
   await sentMessage.delete() // deleting bot's reply
-  log("INFO", "Deleted bots's message")
 }
