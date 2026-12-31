@@ -1,4 +1,4 @@
-import { Message } from "discord.js"
+import { log } from "../utils/log.js"
 import { sleep } from "../utils/sleep.js"
 
 const prefix = process.env.prefix
@@ -11,14 +11,18 @@ const prefix = process.env.prefix
 */
 export async function role(message) {
   // check to make sure arguments were passed, otherwise tell the user how to use the `role` command
-  if (message.content.split(' ').length !== 3 ||
+  if (message.content.split(' ').length !== 3 || // role command needs to have 2 arguments
+      message.mentions.roles.size === 0 || // needs to have more than 1 role mentioned
       (message.content.split(' ')[1] !== "add" &&
-       message.content.split(' ')[1] !== "remove")
+       message.content.split(' ')[1] !== "remove") // action needs to be either "add" or "remove"
      ) {
     const sentMessage = await message.reply(`Command usage: ${prefix}role <add/remove> <@role>`)
     message.delete() // delete user's message
+    log("INFO", "Deleted user's message")
     await sleep(10000) // wait 10 seconds before...
     sentMessage.delete() // deleting bot's reply
+    log("INFO", "Deleted bots's message")
+    return
   }
 
   // check the role they want
@@ -53,4 +57,9 @@ export async function role(message) {
 
   if (action === "remove")
     message.member.roles.remove(roleAsked)
+
+  const sentMessage = await message.reply(`Role ${roleAsked} given to ${message.member}`)
+  message.delete()
+  await sleep(10000)
+  sentMessage.delete()
 }
