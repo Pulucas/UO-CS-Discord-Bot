@@ -19,11 +19,7 @@ export async function role(message) {
        args[0] !== "remove") // action needs to be either "add" or "remove"
      ) {
     const sentMessage = await message.reply(`Command usage: ${prefix}role <add/remove> <@role>`)
-    message.delete() // delete user's message
-    log("INFO", "Deleted user's message")
-    await sleep(10000) // wait 10 seconds before...
-    sentMessage.delete() // deleting bot's reply
-    log("INFO", "Deleted bots's message")
+    removeMessages(message, sentMessage) // remove messages so channel stays clean
     return
   }
 
@@ -48,7 +44,8 @@ export async function role(message) {
     "1588013945921212526", // Graduate
   ]
   if (!allowedRoles.includes(roleAsked.id)) {
-    message.reply(`Not allowed to give yourself ${roleAsked}`)
+    const sentMessage = message.reply(`Not allowed to give yourself ${roleAsked}`)
+    removeMessages(message, sentMessage)
     return
   }
 
@@ -65,7 +62,14 @@ export async function role(message) {
   }
 
   const sentMessage = await message.reply(`Role ${roleAsked} ${action === "add" ? "given to" : "removed from"} ${message.member}`)
-  message.delete()
-  await sleep(10000)
-  sentMessage.delete()
+  removeMessages(message, sentMessage)
+}
+
+// removes messages so the channel stays clean
+async function removeMessages(message, sentMessage) {
+  message.delete() // delete user's message
+  log("INFO", "Deleted user's message")
+  await sleep(10000) // wait 10 seconds before...
+  sentMessage.delete() // deleting bot's reply
+  log("INFO", "Deleted bots's message")
 }
