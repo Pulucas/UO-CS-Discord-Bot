@@ -52,7 +52,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
   if (memberCount % 10 === 2 && memberCount !== 12) memberCountSuffix = "nd"
   if (memberCount % 10 === 3 && memberCount !== 13) memberCountSuffix = "rd"
   try {
-    channel.send(`Welcome to the server ${member}! You are the ${memberCount}${memberCountSuffix} person to join the server.`)
+    await channel.send(`Welcome to the server ${member}! You are the ${memberCount}${memberCountSuffix} person to join the server.`)
   } catch (err) {
     log("ERROR", "Couldn't send welcome message to welcome channel:", err)
   }
