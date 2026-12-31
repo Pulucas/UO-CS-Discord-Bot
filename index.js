@@ -63,7 +63,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
   Note: "GatewayIntentBits.MessageContent" and "GatewayIntentBits.GuildMessages" must be in the bot_intents variable
   as well as "Message Content Intent" must be enabled in the discord developer portal to receive messages
 */
-client.on(Events.MessageCreate, (message) => {
+client.on(Events.MessageCreate, async (message) => {
   // Log messages (which can help with debugging)
   log("USER", `${message.guild.name} | ${message.author.username} | ${message.content}`)
   const mLow = message.content.toLowerCase()
@@ -72,7 +72,7 @@ client.on(Events.MessageCreate, (message) => {
   // having enough certain permissions and we don't want that to crash the program
   try {
     if (mLow === "ping" || mLow === prefix + "ping") ping(message)
-    if (mLow.startsWith(prefix + "role")) role(message) // use of prefix to guarantee the message is meant for the bot
+    if (mLow.startsWith(prefix + "role")) await role(message) // use of prefix to guarantee the message is meant for the bot
     if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
     if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) help(message)
     if (mLow === prefix + "uptime") uptime(message)
