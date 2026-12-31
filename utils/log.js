@@ -1,3 +1,5 @@
+import { getDate } from "./getDate.js"
+
 // Custom log function
 export function log(type, ...args) {
   // there will be 3 types: INFO, USER, ERROR
@@ -5,6 +7,8 @@ export function log(type, ...args) {
 
   if (type === "INFO" || type === "USER")
     console.log(prefix, ...args)
+  else if (type === "WARN")
+    console.error(prefix, ...args)
   else if (type === "ERROR")
     console.error(prefix, ...args)
   else
