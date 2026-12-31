@@ -5,13 +5,16 @@ const prefix = process.env.prefix
 
 // Importing custom functions from `command/`
 /*
-  there are better ways of doing this, but for readability to beginner programmers, this will work fine
-  and it helps show the idea that putting functions into their own files make the main file go
-  from hundreds of lines of code, to a few lines.
+there are better ways of doing this, but for readability to beginner programmers, this will work fine
+and it helps show the idea that putting functions into their own files make the main file go
+from hundreds of lines of code, to a few lines.
 */
 import { ping } from "./commands/ping.js"
 import { role } from "./commands/role.js"
 import { prefixCommand } from "./commands/prefixCommand.js"
+
+// Importing custom functions from `utils/`
+import { log } from "./utils/log.js"
 
 // All global scope variables are set at the top of the file, after the imports
 const bot_intents = [GatewayIntentBits.Guilds, // Allows you to get a list of guilds and guild channels and guild related events (like Events.GuildMemberAdd) that the bot has access to
@@ -75,19 +78,6 @@ client.on(Events.MessageCreate, (message) => {
 function getDate() {
   const date = new Date()
   return "[" + date.toDateString() + " " + date.getHours().toString().padStart(2, 0) + ":" + date.getMinutes().toString().padStart(2, 0) + "]"
-}
-
-// Custom log function
-function log(type, ...args) {
-  // there will be 3 types: INFO, USER, ERROR
-  const prefix = `${getDate()} [${type}]`
-
-  if (type === "INFO" || type === "USER")
-    console.log(prefix, ...args)
-  else if (type === "ERROR")
-    console.error(prefix, ...args)
-  else
-    console.error(`${getDate()} [ERROR] used log function incorrectly, type "${type} is not "INFO" or "ERROR"`)
 }
 
 // It is required to login to the bot, this tells discord which bot you are using
