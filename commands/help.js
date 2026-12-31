@@ -1,4 +1,4 @@
-import { EmbedBuilder, Message } from "discord.js"
+import { EmbedBuilder } from "discord.js"
 const prefix = process.env.prefix
 
 export async function help(message) {
