@@ -9,9 +9,13 @@ there are better ways of doing this, but for readability to beginner programmers
 and it helps show the idea that putting functions into their own files make the main file go
 from hundreds of lines of code, to a few lines.
 */
+import { coinflip } from "./commands/coinflip.js"
+import { help } from "./commands/help.js"
 import { ping } from "./commands/ping.js"
-import { role } from "./commands/role.js"
 import { prefixCommand } from "./commands/prefixCommand.js"
+import { rng } from "./commands/rng.js"
+import { role } from "./commands/role.js"
+import { uptime } from "./commands/uptime.js"
 
 // Importing custom functions from `utils/`
 import { log } from "./utils/log.js"
@@ -26,7 +30,7 @@ const client = new Client({ intents: bot_intents })
 // This function runs the first time the discord bot says it's 'Ready' (ClientReady), meaning when it's connected to discord's servers
 client.once(Events.ClientReady, async () => {
   const invite = client.generateInvite({
-    permissions: [PermissionFlagsBits.SendMessages],
+    permissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageRoles],
     scopes: [OAuth2Scopes.Bot],
   })
   log("INFO", "Ready!")
@@ -64,21 +68,14 @@ client.on(Events.MessageCreate, (message) => {
   log("USER", `${message.guild.name} | ${message.author.username} | ${message.content}`)
   const mLow = message.content.toLowerCase()
 
-  if (mLow === "ping") ping(message)
-
-  // use of prefix to guarantee the message is meant for the bot
-  // check if the message starts with `prefix + "role"`
-  if (mLow.startsWith(prefix + "role")) role(message)
-
+  if (mLow === "ping" || mLow === prefix + "ping") ping(message)
+  if (mLow.startsWith(prefix + "role")) role(message) // use of prefix to guarantee the message is meant for the bot
   if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
+  if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) help(message)
+  if (mLow === prefix + "uptime") uptime(message)
+  if (mLow.startsWith(prefix + "rng")) rng(message)
+  if (mLow === prefix + "coinflip") coinflip(message)
 })
-
-// This function is used everytime I print to the console
-// It gets the date from your computer and formats it nicely
-function getDate() {
-  const date = new Date()
-  return "[" + date.toDateString() + " " + date.getHours().toString().padStart(2, 0) + ":" + date.getMinutes().toString().padStart(2, 0) + "]"
-}
 
 // It is required to login to the bot, this tells discord which bot you are using
 // Note: NEVER give your bot token out to anyone. The bot token gives complete control over the bot, with no verification needed to login
