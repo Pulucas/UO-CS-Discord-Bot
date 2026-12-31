@@ -1,7 +1,7 @@
 import { EmbedBuilder } from "discord.js"
 const prefix = process.env.prefix
 
-export async function help(message) {
+export function help(message) {
   const embed = new EmbedBuilder()
     .setTitle(`${message.client.user} Help Page`)
     .setColor("#ffff00")
@@ -26,5 +26,5 @@ export async function help(message) {
 
     Member Greeter = Sends A Hello Message In "welcome-messages" Channel When Someone Joins The Server!
   `)
-  await message.channel.send({ embeds: [embed] })
+  message.channel.send({ embeds: [embed] })
 }
