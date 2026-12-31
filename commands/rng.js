@@ -1,19 +1,14 @@
 import { log } from "../utils/log.js"
 
-export function rng(message) {
-  console.log(message.content)
+export async function rng(message) {
   const args = message.content.split(' ')
   args.splice(0, 1)
-  if (args.length > 2) {
-    message.reply("Too many arguments")
-    return
-  }
+  if (args.length > 2)
+    return await message.reply("Too many arguments")
   for (const i in args) {
     args[i] = Number(args[i])
-    if (!Number.isInteger(args[i])) {
-      message.reply("Arguments need to be integers")
-      return
-    }
+    if (!Number.isInteger(args[i]))
+      return await message.reply("Arguments need to be integers")
   }
 
   let finalNumber
@@ -25,7 +20,7 @@ export function rng(message) {
     log("WARN", "RNG: finalNumber has not been set, args.length must be a negative number!")
     finalNumber = "Did you break me? my computation has failed. What did you do!"
   }
-  message.channel.send(finalNumber.toString())
+  await message.channel.send(finalNumber.toString())
 }
 
 function rngFunction(min, max) {

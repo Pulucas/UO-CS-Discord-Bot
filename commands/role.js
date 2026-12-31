@@ -19,8 +19,7 @@ export async function role(message) {
        args[0] !== "remove") // action needs to be either "add" or "remove"
      ) {
     const sentMessage = await message.reply(`Command usage: ${prefix}role <add/remove> <@role>`)
-    removeMessages(message, sentMessage) // remove messages so channel stays clean
-    return
+    return await removeMessages(message, sentMessage) // remove messages so channel stays clean
   }
 
   // check the role they want
@@ -44,25 +43,24 @@ export async function role(message) {
     "1588013945921212526", // Graduate
   ]
   if (!allowedRoles.includes(roleAsked.id)) {
-    const sentMessage = message.reply(`Not allowed to give yourself ${roleAsked}`)
-    removeMessages(message, sentMessage)
-    return
+    const sentMessage = await message.reply(`Not allowed to give yourself ${roleAsked}`)
+    return await removeMessages(message, sentMessage)
   }
 
   // check if the user wanted to add or remove the role
   const action = args[0].toLowerCase()
   if (action === "add") {
-    message.member.roles.add(roleAsked)
+    await message.member.roles.add(roleAsked)
     log("INFO", `Given role "${roleAsked.name}" (${roleAsked.id}) to ${message.author.username}`)
   }
   
   if (action === "remove") {
-    message.member.roles.remove(roleAsked)
+    await message.member.roles.remove(roleAsked)
     log("INFO", `Removed role "${roleAsked.name}" (${roleAsked.id}) from ${message.author.username}`)
   }
 
   const sentMessage = await message.reply(`Role ${roleAsked} ${action === "add" ? "given to" : "removed from"} ${message.member}`)
-  removeMessages(message, sentMessage)
+  await removeMessages(message, sentMessage)
 }
 
 // removes messages so the channel stays clean

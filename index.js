@@ -71,13 +71,13 @@ client.on(Events.MessageCreate, async (message) => {
   // put everything in a try catch block because some things can fail due to not
   // having enough certain permissions and we don't want that to crash the program
   try {
-    if (mLow === "ping" || mLow === prefix + "ping") ping(message)
+    if (mLow === "ping" || mLow === prefix + "ping") await ping(message)
     if (mLow.startsWith(prefix + "role")) await role(message) // use of prefix to guarantee the message is meant for the bot
-    if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
-    if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) help(message)
-    if (mLow === prefix + "uptime") uptime(message)
-    if (mLow.startsWith(prefix + "rng")) rng(message)
-    if (mLow === prefix + "coinflip") coinflip(message)
+    if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) await prefixCommand(message)
+    if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) await help(message)
+    if (mLow === prefix + "uptime") await uptime(message)
+    if (mLow.startsWith(prefix + "rng")) await rng(message)
+    if (mLow === prefix + "coinflip") await coinflip(message)
   } catch (err) {
     log("ERROR", "failed to run command:", err)
   }

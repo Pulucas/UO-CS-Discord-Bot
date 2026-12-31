@@ -1,6 +1,6 @@
-export function uptime(message) {
+export async function uptime(message) {
   const uptime = formatUptime(message.client.uptime)
-  message.channel.send(`I have been online for ${uptime}`)
+  await message.channel.send(`I have been online for ${uptime}`)
 }
 
 function formatUptime(miliseconds) {
