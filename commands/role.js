@@ -10,6 +10,9 @@ const prefix = process.env.prefix
   then we will delete their message to keep the channel looking clean.
 */
 export async function role(message) {
+  // I only want this command to run when in the `roles` channel in the uocs discord server
+  if (message.channelId !== "1587652971532124213") return
+
   // check to make sure arguments were passed, otherwise tell the user how to use the `role` command
   const args = message.content.split(' ')
   args.splice(0, 1)
