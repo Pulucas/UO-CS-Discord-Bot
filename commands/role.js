@@ -1,3 +1,4 @@
+import { Message } from "discord.js"
 import { sleep } from "../utils/sleep.js"
 
 const prefix = process.env.prefix
@@ -29,9 +30,20 @@ export async function role(message) {
     hardcoding them is the simplest way. a better way would be to get them dynamically by asking the user,
     then saving them to some file like a json or .env or even a database if you are so inclined.
   */
-  const allowedRoles = ["1587650753047044106", "1587650716850462771", "1587650493969334292", "1587650544955297842"]
+  const allowedRoles = [
+    "1587650544955297842", // 100 Level Classes
+    "1587650493969334292", // 200 Level Classes
+    "1587650716850462771", // 300 Level Classes
+    "1587650753047044106", // 400 Level Classes
+    "1588013467401715792", // Freshman
+    "1588013494111043705", // Sophmore
+    "1588013502642266183", // Junior
+    "1588013503250174082", // Senior
+    "1588013945921212526", // Graduate
+  ]
   if (!allowedRoles.includes(roleAsked.id)) {
-    message.reply("Not allowed to ")
+    message.reply(`Not allowed to give yourself ${roleAsked}`)
+    return
   }
 
   // check if the user wanted to add or remove the role
