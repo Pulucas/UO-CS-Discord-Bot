@@ -30,7 +30,7 @@ const client = new Client({ intents: bot_intents })
 // This function runs the first time the discord bot says it's 'Ready' (ClientReady), meaning when it's connected to discord's servers
 client.once(Events.ClientReady, async () => {
   const invite = client.generateInvite({
-    permissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageRoles],
+    permissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ManageMessages],
     scopes: [OAuth2Scopes.Bot],
   })
   log("INFO", "Ready!")
@@ -68,13 +68,19 @@ client.on(Events.MessageCreate, (message) => {
   log("USER", `${message.guild.name} | ${message.author.username} | ${message.content}`)
   const mLow = message.content.toLowerCase()
 
-  if (mLow === "ping" || mLow === prefix + "ping") ping(message)
-  if (mLow.startsWith(prefix + "role")) role(message) // use of prefix to guarantee the message is meant for the bot
-  if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
-  if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) help(message)
-  if (mLow === prefix + "uptime") uptime(message)
-  if (mLow.startsWith(prefix + "rng")) rng(message)
-  if (mLow === prefix + "coinflip") coinflip(message)
+  // put everything in a try catch block because some things can fail due to not
+  // having enough certain permissions and we don't want that to crash the program
+  try {
+    if (mLow === "ping" || mLow === prefix + "ping") ping(message)
+    if (mLow.startsWith(prefix + "role")) role(message) // use of prefix to guarantee the message is meant for the bot
+    if (mLow === prefix + "prefix" || mLow === `<@${client.user.id}>prefix` || mLow === `<@${client.user.id}> prefix`) prefixCommand(message)
+    if (mLow === "help" || mLow === prefix + "help" || mLow === `<@${client.user.id}>help` || mLow === `<@${client.user.id}> help`) help(message)
+    if (mLow === prefix + "uptime") uptime(message)
+    if (mLow.startsWith(prefix + "rng")) rng(message)
+    if (mLow === prefix + "coinflip") coinflip(message)
+  } catch (err) {
+    log("ERROR", "failed to run command:", err)
+  }
 })
 
 // It is required to login to the bot, this tells discord which bot you are using
