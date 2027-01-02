@@ -5,7 +5,7 @@ export async function help(message) {
   const embed = new EmbedBuilder()
     .setTitle(`${message.client.user} Help Page`)
     .setColor("#ffff00")
-    .setDescription(`Prefix "${prefix}"
+    .setDescription(`Prefix ${prefix}
 
     **Commands:**
     Help = Typing "Help" In Chat Will Bring Up This Page! Which Is What You Just Did! Congrats!
